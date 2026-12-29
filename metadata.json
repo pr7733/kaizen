@@ -1,0 +1,6 @@
+{
+  "name": "KaizenOS",
+  "description": "Personal study productivity, technical mastery, focus timer, Kaizen daily reflection, and achievement tracking operating system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

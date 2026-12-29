@@ -1,0 +1,297 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner profile, personal study goals, theme preference, and spent XP counter.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "dailyTargetMinutes": { "type": "number" },
+        "dailyMinStreakMinutes": { "type": "number" },
+        "weeklyTargetMinutes": { "type": "number" },
+        "monthlyTargetMinutes": { "type": "number" },
+        "topicMasteryGoal": { "type": "number" },
+        "codingExerciseGoal": { "type": "number" },
+        "xpSpent": { "type": "number" },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "seededInitialSubjects": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "dailyTargetMinutes",
+        "dailyMinStreakMinutes",
+        "weeklyTargetMinutes",
+        "monthlyTargetMinutes",
+        "topicMasteryGoal",
+        "codingExerciseGoal",
+        "xpSpent",
+        "theme",
+        "seededInitialSubjects",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "A technical learning subject tracked in KaizenOS.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "accentColor": { "type": "string", "enum": ["violet", "blue", "emerald", "amber", "cyan", "rose"] },
+        "proficiency": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "Master"] },
+        "goalTopics": { "type": "number" },
+        "lastStudiedDate": { "type": "string", "maxLength": 10, "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "accentColor",
+        "proficiency",
+        "goalTopics",
+        "lastStudiedDate",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Topic": {
+      "title": "Topic",
+      "description": "An individual learning topic belonging to a subject.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "status": { "type": "string", "enum": ["Not Started", "Learning", "Practicing", "Revision Required", "Mastered"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "masteredAt": { "type": "string", "maxLength": 10, "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$" },
+        "understandingConfirmed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "subjectId",
+        "title",
+        "status",
+        "notes",
+        "masteredAt",
+        "understandingConfirmed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "A scheduled or completed daily study task.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicId": { "type": "string", "maxLength": 128, "pattern": "^(|[a-zA-Z0-9_\\-]+)$" },
+        "plannedMinutes": { "type": "number" },
+        "actualMinutes": { "type": "number" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "taskType": { "type": "string", "enum": ["Study", "Coding", "Revision"] },
+        "scheduledDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "deadline": { "type": "string", "maxLength": 10, "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "completed": { "type": "boolean" },
+        "completedDate": { "type": "string", "maxLength": 10, "pattern": "^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "subjectId",
+        "topicId",
+        "plannedMinutes",
+        "actualMinutes",
+        "priority",
+        "taskType",
+        "scheduledDate",
+        "deadline",
+        "notes",
+        "completed",
+        "completedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "A confirmed or logged focus, coding, revision, or manual study session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicId": { "type": "string", "maxLength": 128, "pattern": "^(|[a-zA-Z0-9_\\-]+)$" },
+        "taskId": { "type": "string", "maxLength": 128, "pattern": "^(|[a-zA-Z0-9_\\-]+)$" },
+        "sessionType": { "type": "string", "enum": ["Focus", "Coding", "Revision", "Manual"] },
+        "durationMinutes": { "type": "number" },
+        "sessionDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "confirmed": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "subjectId",
+        "topicId",
+        "taskId",
+        "sessionType",
+        "durationMinutes",
+        "sessionDate",
+        "confirmed",
+        "notes",
+        "createdAt"
+      ]
+    },
+    "DailyReflection": {
+      "title": "DailyReflection",
+      "description": "Kaizen end-of-day reflection and calculated daily improvement score.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "learnedToday": { "type": "string", "maxLength": 2000 },
+        "independentImplementation": { "type": "string", "maxLength": 2000 },
+        "mistakesEncountered": { "type": "string", "maxLength": 2000 },
+        "improveTomorrow": { "type": "string", "maxLength": 2000 },
+        "completed": { "type": "boolean" },
+        "kaizenScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "learnedToday",
+        "independentImplementation",
+        "mistakesEncountered",
+        "improveTomorrow",
+        "completed",
+        "kaizenScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "XpEvent": {
+      "title": "XpEvent",
+      "description": "Deduplicated XP ledger entry keyed deterministically by activity ID.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceType": { "type": "string", "enum": ["task", "focus_session", "revision_session", "reflection", "topic_mastered", "streak_7", "weekly_goal"] },
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "sourceType",
+        "sourceId",
+        "amount",
+        "label",
+        "dateKey",
+        "createdAt"
+      ]
+    },
+    "RewardItem": {
+      "title": "RewardItem",
+      "description": "Custom self-reward item available in the KaizenOS Reward Shop.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "costXp": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "costXp",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RedemptionRecord": {
+      "title": "RedemptionRecord",
+      "description": "Immutable record of a redeemed personal reward.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rewardId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rewardName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "costXp": { "type": "number" },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "rewardId",
+        "rewardName",
+        "costXp",
+        "dateKey",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated profile, study goals, theme preference, and spent XP total."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Owner-isolated subjects."
+    },
+    "/users/{userId}/topics/{topicId}": {
+      "schema": { "$ref": "#/entities/Topic" },
+      "description": "Owner-isolated topics linked to subjects."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Owner-isolated daily study tasks."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Owner-isolated focus, coding, revision, and manual study sessions."
+    },
+    "/users/{userId}/reflections/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyReflection" },
+      "description": "Owner-isolated daily Kaizen reflections indexed by YYYY-MM-DD local date."
+    },
+    "/users/{userId}/xpEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/XpEvent" },
+      "description": "Owner-isolated deduplicated XP reward ledger."
+    },
+    "/users/{userId}/rewards/{rewardId}": {
+      "schema": { "$ref": "#/entities/RewardItem" },
+      "description": "Owner-isolated custom rewards in the Reward Shop."
+    },
+    "/users/{userId}/redemptions/{redemptionId}": {
+      "schema": { "$ref": "#/entities/RedemptionRecord" },
+      "description": "Owner-isolated immutable reward redemption history."
+    }
+  }
+}
